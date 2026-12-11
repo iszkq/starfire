@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>星火</title>
+    <meta name="name" content="星火" />
+    <meta name="author" content="Ajay Bura" />
+    <meta
+      name="description"
+      content="星火是一款面向中文用户优化的 Matrix 客户端，提供简洁、安全、支持端到端加密的聊天体验。"
+    />
+    <meta name="keywords" content="星火, Matrix, Matrix 客户端, 即时通讯, 端到端加密, 聊天" />
+
+    <meta property="og:title" content="星火" />
+    <meta property="og:url" content="https://cinny.in" />
+    <meta property="og:image" content="https://cinny.in/assets/favicon-48x48.png" />
+    <meta
+      property="og:description"
+      content="星火是一款面向中文用户优化的 Matrix 客户端，提供简洁、安全、支持端到端加密的聊天体验。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+
+    <link id="favicon" rel="shortcut icon" href="./public/res/logo.png" />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="星火" />
+    <meta name="apple-mobile-web-app-title" content="星火" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="57x57"
+      href="./public/res/apple/apple-touch-icon-57x57.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="60x60"
+      href="./public/res/apple/apple-touch-icon-60x60.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="72x72"
+      href="./public/res/apple/apple-touch-icon-72x72.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="76x76"
+      href="./public/res/apple/apple-touch-icon-76x76.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="./public/res/apple/apple-touch-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="./public/res/apple/apple-touch-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="./public/res/apple/apple-touch-icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="./public/res/apple/apple-touch-icon-152x152.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="167x167"
+      href="./public/res/apple/apple-touch-icon-167x167.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./public/res/apple/apple-touch-icon-180x180.png"
+    />
+    <style>
+      :root {
+        --boot-bg: #f4f7f5;
+        --boot-fg: #17211b;
+        --boot-muted: rgba(23, 33, 27, 0.64);
+        --boot-ring: rgba(23, 33, 27, 0.12);
+        --boot-ring-active: #2f6f53;
+        color-scheme: light;
+        background: var(--boot-bg);
+      }
+
+      html[data-boot-theme='dark'] {
+        --boot-bg: #0f1412;
+        --boot-fg: #eef7f1;
+        --boot-muted: rgba(238, 247, 241, 0.72);
+        --boot-ring: rgba(238, 247, 241, 0.14);
+        --boot-ring-active: #93c5aa;
+        color-scheme: dark;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--boot-bg);
+        color: var(--boot-fg);
+      }
+
+      .boot-shell {
+        min-height: var(--app-height, 100dvh);
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--boot-bg);
+      }
+
+      .boot-panel {
+        width: min(100%, 320px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .boot-spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--boot-ring);
+        border-top-color: var(--boot-ring-active);
+        border-radius: 999px;
+        animation: boot-spin 0.8s linear infinite;
+      }
+
+      .boot-title {
+        font-family: InterVariable, Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .boot-subtitle {
+        max-width: 24rem;
+        font-family: InterVariable, Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--boot-muted);
+      }
+
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .boot-spinner {
+          animation: none;
+        }
+      }
+    </style>
+    <script>
+      (() => {
+        window.global ||= window;
+
+        if (typeof Promise.withResolvers !== 'function') {
+          Object.defineProperty(Promise, 'withResolvers', {
+            configurable: true,
+            writable: true,
+            value: function withResolvers() {
+              let resolve;
+              let reject;
+              const promise = new Promise((promiseResolve, promiseReject) => {
+                resolve = promiseResolve;
+                reject = promiseReject;
+              });
+              return { promise, resolve, reject };
+            },
+          });
+        }
+
+        const darkThemeIds = new Set(['dark-theme', 'butter-theme']);
+        let bootTheme = 'light';
+
+        try {
+          const settings = JSON.parse(window.localStorage.getItem('settings') ?? 'null');
+          if (settings?.useSystemTheme === false) {
+            bootTheme = darkThemeIds.has(settings.themeId) ? 'dark' : 'light';
+          } else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+            bootTheme = 'dark';
+          }
+        } catch (error) {
+          if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+            bootTheme = 'dark';
+          }
+        }
+
+        document.documentElement.dataset.bootTheme = bootTheme;
+      })();
+    </script>
+  </head>
+  <body id="appBody">
+    <script>
+      (() => {
+        const applyViewportSize = () => {
+          const viewport = window.visualViewport;
+          // Keep the fixed shell inside the *visible* rectangle while WebKit
+          // pans to an editor. Adding offsetTop to height puts the composer
+          // below the keyboard; moving the shell preserves both visible edges.
+          const editable = document.activeElement?.matches('input,textarea,[contenteditable="true"],[contenteditable=""]');
+          const appTop = editable ? Math.max(0, viewport?.offsetTop ?? 0) : 0;
+          const appHeight = Math.round(editable
+            ? Math.min(window.innerHeight, viewport?.height ?? window.innerHeight)
+            : window.innerHeight);
+          const appWidth = Math.round(window.innerWidth);
+
+          document.documentElement.style.setProperty('--app-top', `${appTop}px`);
+          document.documentElement.style.setProperty('--app-height', `${appHeight}px`);
+          document.documentElement.style.setProperty('--app-width', `${appWidth}px`);
+        };
+
+        applyViewportSize();
+        window.addEventListener('resize', applyViewportSize, { passive: true });
+        window.addEventListener('orientationchange', applyViewportSize, { passive: true });
+        window.addEventListener('pageshow', applyViewportSize, { passive: true });
+        document.addEventListener('focusin', applyViewportSize);
+        document.addEventListener('focusout', () => {
+          [0, 100, 350, 700].forEach((delay) => setTimeout(() => {
+            applyViewportSize();
+            if (!document.activeElement?.matches('input,textarea,[contenteditable="true"]')) window.scrollTo(0, 0);
+          }, delay));
+        });
+        window.visualViewport?.addEventListener('resize', applyViewportSize, { passive: true });
+        window.visualViewport?.addEventListener('scroll', applyViewportSize, { passive: true });
+      })();
+    </script>
+    <div id="root">
+      <div class="boot-shell" aria-live="polite">
+        <div class="boot-panel">
+          <div class="boot-spinner" aria-hidden="true"></div>
+          <div class="boot-title">&#27491;&#22312;&#21551;&#21160;</div>
+          <div class="boot-subtitle">
+            &#39029;&#38754;&#24050;&#21152;&#36733;&#65292;&#27491;&#22312;&#36830;&#25509;&#32842;&#22825;&#20250;&#35805;...
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="portalContainer"></div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>

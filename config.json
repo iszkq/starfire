@@ -1,0 +1,64 @@
+{
+  "defaultHomeserver": 0,
+  "homeserverList": [
+    "mtx01.cc",
+    "converser.eu",
+    "matrix.org",
+    "mozilla.org",
+    "unredacted.org",
+    "xmr.se"
+  ],
+  "allowCustomHomeservers": true,
+  "audioTranscription": {
+    "defaultAihubmixApiKey": "",
+    "baseUrl": "https://api.inferera.com/v1"
+  },
+  "imageOcr": {
+    "defaultAihubmixApiKey": "",
+    "baseUrl": "https://api.inferera.com/v1",
+    "model": "glm-ocr"
+  },
+  "officeEditor": {
+    "url": "https://124.222.193.241:6258/editor",
+    "exportTimeoutSeconds": 45,
+    "prepareTimeoutSeconds": 60,
+    "uploadTimeoutSeconds": 120
+  },
+  "agoraVoice": {
+    "appId": "5e589f6998834f71be88c2198cc2aad6",
+    "appCertificate": "",
+    "area": "ASIA",
+    "timeoutSeconds": 60,
+    "monthlyFreeMinutes": 10000
+  },
+  "featuredCommunities": {
+    "openAsDefault": false,
+    "spaces": [
+      "#cinny-space:matrix.org",
+      "#community:matrix.org",
+      "#space:unredacted.org",
+      "#science-space:matrix.org",
+      "#libregaming-games:tchncs.de",
+      "#mathematics-on:matrix.org",
+      "#stickers-and-emojis:tastytea.de"
+    ],
+    "rooms": [
+      "#cinny:matrix.org",
+      "#freesoftware:matrix.org",
+      "#pcapdroid:matrix.org",
+      "#gentoo:matrix.org",
+      "#PrivSec.dev:arcticfoxes.net",
+      "#disroot:aria-net.org"
+    ],
+    "servers": [
+      "matrixrooms.info",
+      "matrix.org",
+      "mozilla.org",
+      "unredacted.org"
+    ]
+  },
+  "hashRouter": {
+    "enabled": false,
+    "basename": "/"
+  }
+}

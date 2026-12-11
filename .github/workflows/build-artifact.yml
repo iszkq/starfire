@@ -1,0 +1,67 @@
+name: Build 1Panel static package
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_base_path:
+        description: '1Panel deployment base path, use / for root domain deployments.'
+        required: true
+        default: '/'
+      hash_router_enabled:
+        description: 'Enable hash router for static hosting environments without SPA rewrite support.'
+        required: true
+        type: boolean
+        default: true
+
+jobs:
+  build-artifact:
+    name: Build 1Panel artifact
+    runs-on: ubuntu-latest
+    env:
+      WEB_BASELINE_REF: b3197a6ce2c369a8a40143759486c739a550a38e
+    defaults:
+      run:
+        working-directory: web-client
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Setup node
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version-file: '.node-version'
+          package-manager-cache: false
+
+      - name: Checkout unchanged Web client
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.WEB_BASELINE_REF }}
+          path: web-client
+
+      - name: Prepare classic Web client with PIN and restored settings
+        working-directory: .
+        run: node scripts/prepare-web-client.mjs web-client
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build app
+        env:
+          APP_BASE_PATH: ${{ inputs.app_base_path }}
+          VITE_HASH_ROUTER_ENABLED: ${{ inputs.hash_router_enabled }}
+          NODE_OPTIONS: '--max_old_space_size=4096'
+        run: npm run build
+
+      - name: Upload raw dist artifact
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dist
+          path: web-client/dist
+          retention-days: 7
+
+      - name: Upload 1Panel static artifact
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: 1panel-static
+          path: web-client/dist/*
+          retention-days: 7
