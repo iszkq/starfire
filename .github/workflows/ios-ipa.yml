@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p artifacts/ios
           cp ../安装包/*.ipa artifacts/ios/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Starfire-iOS-unsigned
           path: artifacts/ios/*.ipa

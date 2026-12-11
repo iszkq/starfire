@@ -71,7 +71,7 @@ jobs:
         run: cp android/app/build/outputs/apk/debug/app-debug.apk "Starfire-${{ github.ref_name }}-debug.apk"
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: starfire-android-debug-${{ github.run_number }}
           path: Starfire-${{ github.ref_name }}-debug.apk
@@ -100,7 +100,7 @@ jobs:
 
       - name: Upload signed release APK
         if: env.BUILD_SIGNED_RELEASE == 'true' && env.RELEASE_SIGNING_AVAILABLE == 'true'
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: starfire-android-release-${{ github.run_number }}
           path: Starfire-${{ github.ref_name }}.apk
