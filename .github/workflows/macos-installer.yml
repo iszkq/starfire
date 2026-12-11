@@ -33,7 +33,7 @@ jobs:
             const tag = process.env.RELEASE_TAG;
             if (tag && tag !== `v${version}`) throw new Error("Release tag must match package version");
           '
-      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version-file: .node-version
           cache: npm
